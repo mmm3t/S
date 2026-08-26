@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Samia 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF2E7;
+    --paper: #FFFCF7;
+    --blush: #F0C4CC;
+    --rose: #C97D89;
+    --rose-deep: #A85D6C;
+    --sage: #9FAE87;
+    --ink: #4A3B35;
+    --gold: #C9A45C;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- background bloom ---------- */
+  .bg-bloom {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(240,196,204,0.42), transparent 42%),
+      radial-gradient(circle at 85% 20%, rgba(159,174,135,0.24), transparent 46%),
+      radial-gradient(circle at 50% 95%, rgba(201,125,137,0.22), transparent 55%);
+    transition: opacity 1.2s ease;
+  }
+  .bg-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+
+  /* ---------- petals ---------- */
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -8vh;
+    opacity: 0.9;
+    will-change: transform;
+    animation: fall linear forwards;
+  }
+  .petal svg { display:block; }
+
+  @keyframes fall {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(var(--drift, 40px), 118vh) rotate(var(--spin, 220deg)); }
+  }
+
+  /* ================= STAGE 1: ENVELOPE ================= */
+  #stage-envelope {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    transition: opacity 0.9s ease, visibility 0.9s;
+  }
+  #stage-envelope.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    cursor: pointer;
+    perspective: 900px;
+  }
+
+  .envelope-shadow {
+    position: absolute;
+    bottom: -22px;
+    left: 10%;
+    width: 80%;
+    height: 18px;
+    background: radial-gradient(ellipse at center, rgba(74,59,53,0.25), transparent 70%);
+    filter: blur(3px);
+  }
+
+  .env-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, #F3E3CE 0%, #EAD3B8 100%);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(120, 90, 70, 0.25);
+  }
+
+  .env-pocket {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100%;
+    background: linear-gradient(155deg, #F6E8D6, #EEDABE);
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    border-radius: 0 0 6px 6px;
+    z-index: 3;
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100%;
+    background: linear-gradient(160deg, #F1DDC2, #E7CBA6);
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.9s cubic-bezier(.6,.1,.25,1);
+    z-index: 4;
+    border-radius: 6px 6px 0 0;
+  }
+  .envelope-wrap.open .env-flap {
+    transform: rotateX(178deg);
+    z-index: 1;
+  }
+
+  .env-seal {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #D98C9B, var(--rose-deep));
+    box-shadow: 0 3px 8px rgba(120,60,70,0.4), inset 0 -2px 4px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+  .env-seal svg { width: 20px; height: 20px; }
+  .envelope-wrap.open .env-seal {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+
+  .env-letter {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 86%;
+    height: 78%;
+    background: var(--paper);
+    border-radius: 4px;
+    transform: translate(-50%, 0) translateY(0);
+    box-shadow: 0 6px 18px rgba(120,90,70,0.18);
+    z-index: 2;
+    transition: transform 1s cubic-bezier(.2,.7,.3,1) 0.35s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+  }
+  .env-letter span {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+  }
+  .envelope-wrap.open .env-letter {
+    transform: translate(-50%, 0) translateY(-96px);
+    z-index: 5;
+  }
+
+  .tap-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--rose-deep);
+    opacity: 0.85;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.5; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .to-line {
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    color: var(--rose-deep);
+  }
+
+  .envelope-wrap.open {
+    transition: opacity 0.5s ease 0.9s, transform 0.5s ease 0.9s;
+  }
+  .envelope-wrap.leaving {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  /* ================= STAGE 2: MAIN CONTENT ================= */
+  #stage-main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 70px 24px 90px;
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    transition: opacity 1.1s ease 0.2s, transform 1.1s cubic-bezier(.2,.7,.2,1) 0.2s;
+  }
+  #stage-main.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .eyebrow {
+    text-align: center;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+    color: var(--rose-deep);
+    margin-bottom: 6px;
+  }
+
+  h1.title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 44px;
+    letter-spacing: -0.01em;
+    margin: 0 0 40px;
+    color: var(--ink);
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--rose-deep);
+  }
+
+  .note-card {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 38px 30px;
+    box-shadow: 0 20px 50px rgba(120,90,70,0.14);
+    position: relative;
+    margin-bottom: 56px;
+  }
+  .note-card::before {
+    content: "";
+    position: absolute;
+    top: 14px; left: 14px; right: 14px; bottom: 14px;
+    border: 1px solid rgba(201,125,137,0.25);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .note-mark {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    color: var(--blush);
+    margin-bottom: 6px;
+  }
+  .note-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.75;
+    text-align: center;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  /* ---------- cake ---------- */
+  .cake-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+  .cake-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: var(--rose-deep);
+    margin-bottom: 22px;
+  }
+
+  .cake {
+    position: relative;
+    width: 220px;
+    height: 190px;
+  }
+
+  .smoke {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+  }
+  .smoke.puff span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: rgba(150,145,140,0.55);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: smokeUp 1.4s ease-out forwards;
+  }
+  .smoke.puff span:nth-child(2){ animation-delay:0.12s; left:calc(50% + 3px); }
+  .smoke.puff span:nth-child(3){ animation-delay:0.24s; left:calc(50% - 3px); }
+  @keyframes smokeUp {
+    0%   { transform: translate(-50%, 0) scale(0.6); opacity: 0.7; }
+    100% { transform: translate(-50%, -46px) scale(1.6); opacity: 0; }
+  }
+
+  .blow-hint {
+    margin-top: 18px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--rose-deep);
+    opacity: 0.75;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .blow-hint.done {
+    opacity: 0.55;
+  }
+
+  .cake-text {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 150px;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--rose-deep);
+    line-height: 1.15;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* ---------- song button ---------- */
+  .song-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .song-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: var(--rose-deep);
+    margin-bottom: 20px;
+  }
+
+  .song-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--paper);
+    border: 1px solid rgba(201,125,137,0.3);
+    border-radius: 999px;
+    padding: 14px 26px 14px 14px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 14px 34px rgba(120,90,70,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .song-btn:active { transform: scale(0.97); }
+  .song-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(120,90,70,0.22); }
+
+  .song-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--rose), var(--rose-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .song-icon svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+
+  .song-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .song-label .small {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0.8;
+  }
+  .song-label .big {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .footer-mark {
+    text-align: center;
+    margin-top: 60px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--rose-deep);
+    opacity: 0.75;
+  }
+
+  /* ---------- SVG cake ---------- */
+  .cake-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .flicker-flame {
+    animation: flicker 1.6s ease-in-out infinite;
+    transform-origin: 110px 46px;
+  }
+  .flicker-flame.out {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  @keyframes flicker {
+    0%,100% { transform: scaleY(1) rotate(0deg); }
+    30% { transform: scaleY(1.08) rotate(-3deg); }
+    60% { transform: scaleY(0.94) rotate(3deg); }
+  }
+
+  @media (max-width: 380px) {
+    h1.title { font-size: 34px; }
+    .note-text { font-size: 19px; }
+    .envelope-wrap { width: 240px; height: 165px; }
+  }
+
+  @media (max-width: 340px) {
+    h1.title { font-size: 29px; margin-bottom: 30px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.24em; }
+    .note-card { padding: 28px 18px; }
+    .note-text { font-size: 17px; line-height: 1.65; }
+    .envelope-wrap { width: 210px; height: 145px; }
+    .cake { width: 190px; height: 168px; transform: scale(0.9); transform-origin: top center; }
+    .song-btn { padding: 12px 18px 12px 12px; gap: 10px; }
+    .song-label .big { font-size: 16px; }
+    .song-icon { width: 40px; height: 40px; }
+  }
+
+  @media (min-width: 640px) {
+    #stage-main { padding-top: 96px; }
+    h1.title { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-bloom" id="bloom"></div>
+<div class="bg-grain" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>')"></div>
+<div class="petals" id="petals"></div>
+
+<!-- STAGE 1 -->
+<div id="stage-envelope">
+  <div class="to-line">for Samia 🤍</div>
+  <div class="envelope-wrap" id="envelope">
+    <div class="envelope-shadow"></div>
+    <div class="env-body"></div>
+    <div class="env-letter"><span>a little something</span></div>
+    <div class="env-pocket"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">
+      <svg viewBox="0 0 24 24"><path fill="#fff" opacity="0.9" d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2 5 5.6 5 8 5 10 6.4 12 9c2-2.6 4-4 6.4-4C22 5 23.6 8.6 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+    </div>
+  </div>
+  <div class="tap-hint">tap to open</div>
+</div>
+
+<!-- STAGE 2 -->
+<div id="stage-main">
+  <div class="eyebrow">for Samia · with love</div>
+  <h1 class="title">happy <em>birthday</em>, bia</h1>
+
+  <div class="note-card">
+    <span class="note-mark">✦</span>
+    <div class="note-text">ℎ𝑎𝑝𝑝𝑦 𝑏𝑖𝑟𝑡ℎ𝑑𝑎𝑦𝑦𝑦 𝑠𝑎𝑚𝑖𝑎𝑎𝑎 , 𝑖 𝑠𝑤𝑒𝑎𝑟 𝑖’𝑚 𝑠𝑜 𝑔𝑟𝑎𝑡𝑒𝑓𝑢𝑙 𝑡𝑜 ℎ𝑎𝑣𝑒 𝑦𝑜𝑢 𝑎𝑠 𝑚𝑦 𝑓𝑟𝑖𝑒𝑛𝑑 🤍 𝑦𝑜𝑢’𝑟𝑒 𝑙𝑖𝑡𝑒𝑟𝑎𝑙𝑙𝑦 𝑜𝑛𝑒 𝑜𝑓 𝑡ℎ𝑒 𝑟𝑒𝑎𝑙𝑒𝑠𝑡 𝑎𝑛𝑑 𝑓𝑢𝑛𝑛𝑖𝑒𝑠𝑡 𝑝𝑒𝑜𝑝𝑙𝑒 𝑒𝑣𝑒𝑟, 𝑎𝑛𝑑 𝑙𝑖𝑓𝑒 𝑤𝑜𝑢𝑙𝑑 𝑔𝑒𝑛𝑢𝑖𝑛𝑒𝑙𝑦 𝑏𝑒 𝑠𝑜 𝑏𝑜𝑟𝑖𝑛𝑔 𝑤𝑖𝑡ℎ𝑜𝑢𝑡 𝑦𝑜𝑢 ★
+
+𝑖 ℎ𝑜𝑝𝑒 𝑡ℎ𝑖𝑠 𝑦𝑒𝑎𝑟 𝑏𝑟𝑖𝑛𝑔𝑠 𝑦𝑜𝑢 𝑠𝑜 𝑚𝑢𝑐ℎ ℎ𝑎𝑝𝑝𝑖𝑛𝑒𝑠𝑠, 𝑔𝑜𝑜𝑑 𝑚𝑒𝑚𝑜𝑟𝑖𝑒𝑠, 𝑎𝑛𝑑 𝑒𝑣𝑒𝑟𝑦𝑡ℎ𝑖𝑛𝑔 𝑦𝑜𝑢’𝑣𝑒 𝑏𝑒𝑒𝑛 𝑤𝑖𝑠ℎ𝑖𝑛𝑔 𝑓𝑜𝑟, 𝑐𝑢𝑧 𝑦𝑜𝑢 𝑑𝑒𝑠𝑒𝑟𝑣𝑒 𝑖𝑡 𝑎𝑙𝑙 𝑓𝑟 🫶🏻
+ℎ𝑎𝑣𝑒 𝑡ℎ𝑒 𝑏𝑒𝑠𝑡 𝑑𝑎𝑦 𝑒𝑣𝑒𝑟𝑟𝑟 🎂🤍</div>
+  </div>
+
+  <div class="cake-section">
+    <div class="cake-caption">make a wish</div>
+    <div class="cake" id="cake">
+      <svg class="cake-svg" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E9DFCB"/>
+            <stop offset="1" stop-color="#D9CBAE"/>
+          </linearGradient>
+          <linearGradient id="bottomGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7E4D2"/>
+            <stop offset="1" stop-color="#EFCEB3"/>
+          </linearGradient>
+          <linearGradient id="topGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FCEFE3"/>
+            <stop offset="1" stop-color="#F6DECB"/>
+          </linearGradient>
+          <radialGradient id="flameGrad" cx="0.5" cy="0.35" r="0.65">
+            <stop offset="0" stop-color="#FFE9A8"/>
+            <stop offset="0.65" stop-color="#F2A34C"/>
+            <stop offset="1" stop-color="#D9722C"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="110" cy="180" rx="96" ry="7" fill="url(#plateGrad)"/>
+
+        <!-- bottom tier -->
+        <path d="M20,110 Q20,100 34,100 L186,100 Q200,100 200,110 L200,168 Q200,176 190,176 L30,176 Q20,176 20,168 Z" fill="url(#bottomGrad)"/>
+        <path d="M20,108 Q40,98 60,109 Q80,120 100,108 Q120,97 140,109 Q160,120 180,108 Q192,102 200,108 L200,116 Q192,110 180,116 Q160,128 140,116 Q120,105 100,116 Q80,127 60,116 Q40,105 20,116 Z" fill="var(--blush)" opacity="0.85"/>
+
+        <!-- top tier -->
+        <path d="M62,54 Q62,44 74,44 L146,44 Q158,44 158,54 L158,100 L62,100 Z" fill="url(#topGrad)"/>
+        <path d="M62,52 Q75,42 90,53 Q105,64 120,52 Q135,41 150,53 Q155,57 158,53 L158,61 Q152,66 145,61 Q130,49 115,61 Q100,72 85,61 Q70,50 62,60 Z" fill="var(--sage)" opacity="0.55"/>
+
+        <!-- sprinkles -->
+        <rect x="34" y="126" width="6" height="3" rx="1.5" fill="var(--rose)" transform="rotate(20 37 127)"/>
+        <rect x="168" y="138" width="6" height="3" rx="1.5" fill="var(--gold)" transform="rotate(-15 171 139)"/>
+        <rect x="48" y="150" width="6" height="3" rx="1.5" fill="var(--sage)" transform="rotate(35 51 151)"/>
+        <rect x="150" y="118" width="6" height="3" rx="1.5" fill="var(--rose)" transform="rotate(-25 153 119)"/>
+        <rect x="96" y="152" width="6" height="3" rx="1.5" fill="var(--gold)" transform="rotate(10 99 153)"/>
+
+        <!-- candle -->
+        <rect x="106" y="24" width="8" height="24" rx="2" fill="var(--sage)"/>
+        <rect x="106" y="24" width="8" height="24" rx="2" fill="url(#topGrad)" opacity="0.15"/>
+
+        <!-- flame -->
+        <g id="flame" class="flicker-flame">
+          <path d="M110,4 C114,10 116,14 116,18 C116,23 113,26 110,26 C107,26 104,23 104,18 C104,14 106,10 110,4 Z" fill="url(#flameGrad)"/>
+        </g>
+      </svg>
+      <div class="cake-text">Happy birthday<br>Bia</div>
+      <div class="smoke" id="smoke"></div>
+    </div>
+    <div class="blow-hint" id="blowHint">🎤 tap here, then blow to make a wish</div>
+  </div>
+
+  <div class="song-section">
+    <div class="song-caption">one for the playlist</div>
+    <button class="song-btn" id="songBtn" type="button">
+      <span class="song-icon">
+        <svg id="songIconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="songIconPause" viewBox="0 0 24 24" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </span>
+      <span class="song-label">
+        <span class="small" id="songSmall">press play</span>
+        <span class="big">this one's for you</span>
+      </span>
+    </button>
+    <div id="ytHolder" style="position:absolute; width:2px; height:2px; overflow:hidden; opacity:0;"></div>
+  </div>
+
+  <div class="footer-mark">happy birthday, bia ✦</div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const stageEnvelope = document.getElementById('stage-envelope');
+  const stageMain = document.getElementById('stage-main');
+  const petalsWrap = document.getElementById('petals');
+  const bloom = document.getElementById('bloom');
+
+  const petalColors = ['#F0C4CC', '#C97D89', '#9FAE87', '#EAD3B8', '#D98C9B'];
+
+  function makePetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 10 + Math.random() * 10;
+    const left = Math.random() * 100;
+    const duration = 5 + Math.random() * 4;
+    const delay = Math.random() * 2.5;
+    const drift = (Math.random() * 160 - 80) + 'px';
+    const spin = (Math.random() * 360 + 180) + 'deg';
+    const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+
+    p.style.left = left + 'vw';
+    p.style.setProperty('--drift', drift);
+    p.style.setProperty('--spin', spin);
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = delay + 's';
+
+    p.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20">
+      <path fill="${color}" d="M10 0C13 5 20 7 20 10C20 13 13 15 10 20C7 15 0 13 0 10C0 7 7 5 10 0Z"/>
+    </svg>`;
+    petalsWrap.appendChild(p);
+    setTimeout(() => p.remove(), (duration + delay) * 1000 + 200);
+  }
+
+  let petalInterval;
+  function startPetals() {
+    for (let i = 0; i < 14; i++) setTimeout(makePetal, i * 120);
+    petalInterval = setInterval(makePetal, 260);
+  }
+  function stopPetalsLater() {
+    setTimeout(() => clearInterval(petalInterval), 4200);
+  }
+
+  // ---- blow-out-the-candle (microphone) ----
+  const blowHint = document.getElementById('blowHint');
+  const flame = document.getElementById('flame');
+  const smoke = document.getElementById('smoke');
+  let listening = false;
+  let candleOut = false;
+
+  async function startBlowDetection() {
+    if (listening || candleOut) return;
+    listening = true;
+    blowHint.textContent = 'listening… blow gently 🕯️';
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.6;
+      source.connect(analyser);
+
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const threshold = 42;      // mic sensitivity
+      const sustainNeeded = 3;   // consecutive loud frames
+      let loudFrames = 0;
+
+      function tick() {
+        if (candleOut) {
+          stream.getTracks().forEach(t => t.stop());
+          ctx.close();
+          return;
+        }
+        analyser.getByteFrequencyData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) sum += data[i];
+        const avg = sum / data.length;
+
+        if (avg > threshold) {
+          loudFrames++;
+          if (loudFrames >= sustainNeeded) {
+            extinguishCandle();
+            stream.getTracks().forEach(t => t.stop());
+            ctx.close();
+            return;
+          }
+        } else {
+          loudFrames = 0;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    } catch (err) {
+      blowHint.textContent = 'mic access blocked — tap the candle to blow it out instead';
+      listening = false;
+    }
+  }
+
+  function extinguishCandle() {
+    if (candleOut) return;
+    candleOut = true;
+    flame.classList.add('out');
+    smoke.classList.add('puff');
+    smoke.innerHTML = '<span></span><span></span><span></span>';
+    blowHint.textContent = 'wish made 🤍';
+    blowHint.classList.add('done');
+  }
+
+  blowHint.addEventListener('click', () => {
+    if (candleOut) return;
+    startBlowDetection();
+  });
+
+  // fallback: tap the flame itself to blow it out (in case mic is unavailable)
+  flame.addEventListener('click', extinguishCandle);
+
+  // ---- inline song player (plays on-page, no redirect) — official YouTube IFrame API for iOS reliability ----
+  const songBtn = document.getElementById('songBtn');
+  const songSmall = document.getElementById('songSmall');
+  const iconPlay = document.getElementById('songIconPlay');
+  const iconPause = document.getElementById('songIconPause');
+  const YT_ID = 'vqP7JgscsbI';
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytPlaying = false;
+  let pendingPlay = false;
+
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  function setPlayingUI(playing) {
+    ytPlaying = playing;
+    iconPlay.style.display = playing ? 'none' : 'block';
+    iconPause.style.display = playing ? 'block' : 'none';
+    songSmall.textContent = playing ? 'now playing' : 'press play';
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('ytHolder', {
+      height: '2',
+      width: '2',
+      videoId: YT_ID,
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: function () {
+          ytReady = true;
+          if (pendingPlay) {
+            ytPlayer.playVideo();
+            setPlayingUI(true);
+            pendingPlay = false;
+          }
+        },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) setPlayingUI(true);
+          if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setPlayingUI(false);
+        }
+      }
+    });
+  };
+
+  songBtn.addEventListener('click', () => {
+    if (!ytReady) {
+      // API/player still loading — flag intent so it autoplays the instant it's ready
+      pendingPlay = true;
+      songSmall.textContent = 'loading…';
+      return;
+    }
+    if (ytPlaying) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytPlayer.playVideo();
+    }
+  });
+
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    startPetals();
+    stopPetalsLater();
+
+    setTimeout(() => {
+      envelope.classList.add('leaving');
+    }, 900);
+
+    setTimeout(() => {
+      stageEnvelope.classList.add('hidden');
+      stageMain.classList.add('show');
+    }, 1300);
+  });
+</script>
+
+</body>
+</html>
